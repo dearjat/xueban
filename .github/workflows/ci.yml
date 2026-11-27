@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.x"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: CLI smoke test
+        shell: bash
+        env:
+          XUEBAN_HOME: ${{ runner.temp }}/xueban-smoke
+        run: |
+          python scripts/xueban.py version
+          python scripts/xueban.py set name Tester
+          python scripts/xueban.py add exams "Final exam" --date +30
+          python scripts/xueban.py add tasks "smoke test" --due tomorrow -p high
+          python scripts/xueban.py brief
+          python scripts/xueban.py report --week
+          python scripts/xueban.py --json doctor
+
+      - name: Install script (sh)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          sh install.sh "$RUNNER_TEMP/skills"
+          test -f "$RUNNER_TEMP/skills/xueban/SKILL.md"
+          test -f "$RUNNER_TEMP/skills/xueban/scripts/xueban.py"
+          ! sh install.sh "$RUNNER_TEMP/skills"
+          sh install.sh "$RUNNER_TEMP/skills" --force
+
+      - name: Install script (PowerShell)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./install.ps1 -Target "$env:RUNNER_TEMP\skills"
+          if (-not (Test-Path "$env:RUNNER_TEMP\skills\xueban\SKILL.md")) { throw "SKILL.md missing" }
+          ./install.ps1 -Target "$env:RUNNER_TEMP\skills" -Force

@@ -1,0 +1,7 @@
+[
+  {"text": "导数含参讨论专项（5 题）", "subject": "数学", "topic": "含参讨论", "due": "周一", "est": 40, "priority": "高", "goal": "G1"},
+  {"text": "英语完形 2 篇 + 生词做卡片", "subject": "英语", "due": "周一", "est": 30},
+  {"text": "物理电磁感应错题回炉", "subject": "物理", "due": "周三", "est": 45},
+  {"text": "数学模拟卷 1 套（限时 120 分钟）", "subject": "数学", "due": "周日", "est": 120, "priority": "高"},
+  {"text": "周复盘", "due": "周日", "est": 20, "priority": "中"}
+]

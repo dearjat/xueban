@@ -1,0 +1,51 @@
+{
+  "subject": "数学",
+  "topic": "导数",
+  "mode": "drill",
+  "title": "导数专项 4 题",
+  "minutes": 15,
+  "questions": [
+    {
+      "q": "函数 f(x)=x^3-3x 的单调递减区间是______",
+      "type": "填空",
+      "topic": "导数单调性",
+      "difficulty": 2,
+      "answer": "(-1,1)",
+      "user_answer": "(-1,1)",
+      "correct": true,
+      "confidence": 5
+    },
+    {
+      "q": "讨论 f(x)=ax-ln x 的单调性",
+      "type": "解答",
+      "topic": "含参讨论",
+      "difficulty": 4,
+      "answer": "定义域 (0,+∞)，f'(x)=a-1/x。a≤0 时 f'(x)<0，在 (0,+∞) 递减；a>0 时在 (0,1/a) 递减、(1/a,+∞) 递增",
+      "user_answer": "只讨论了 a>0 的情况",
+      "score": 6,
+      "max_score": 12,
+      "error_type": "分类讨论不全",
+      "explanation": "先根据 a 的符号判断 f'(x) 能否为 0，a≤0 时导数恒负",
+      "confidence": 4,
+      "hints": 1
+    },
+    {
+      "q": "曲线 y=e^x 在 x=0 处的切线方程为______",
+      "type": "填空",
+      "topic": "切线",
+      "difficulty": 2,
+      "answer": "y=x+1",
+      "user_answer": "y=x",
+      "correct": false,
+      "error_type": "计算失误"
+    },
+    {
+      "q": "【变式】讨论 f(x)=x-a·ln x 的单调性",
+      "type": "解答",
+      "topic": "含参讨论",
+      "difficulty": 4,
+      "mistake_id": "M1",
+      "correct": true
+    }
+  ]
+}
