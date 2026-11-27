@@ -46,11 +46,11 @@ DeepSeek Harness 会自动扫描 `~/.dsh/skills/` 和 `~/.agents/skills/`，**�
 
 Windows（PowerShell）：
 ```powershell
-git clone https://github.com/<你的用户名>/xueban.git "$HOME\.dsh\skills\xueban"
+git clone https://github.com/zhangzimocao/xueban.git "$HOME\.dsh\skills\xueban"
 ```
 macOS / Linux：
 ```bash
-git clone https://github.com/<你的用户名>/xueban.git ~/.dsh/skills/xueban
+git clone https://github.com/zhangzimocao/xueban.git ~/.dsh/skills/xueban
 ```
 
 **方式二：安装脚本**（只复制 skill 运行需要的文件）

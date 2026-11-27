@@ -25,7 +25,7 @@ Under the hood is a **zero-dependency Python engine** (`scripts/xueban.py`, 50+ 
 ## Install
 ```bash
 # DeepSeek Harness (it scans ~/.dsh/skills and ~/.agents/skills and reloads automatically)
-git clone https://github.com/<your-name>/xueban.git ~/.dsh/skills/xueban
+git clone https://github.com/zhangzimocao/xueban.git ~/.dsh/skills/xueban
 # or run the install script: sh install.sh  (Windows: .\install.ps1)
 ```
 Other tools: copy the folder into `~/.claude/skills/xueban` (Claude Code), `~/.codex/skills/xueban` (Codex CLI), `~/.agents/skills/xueban`, or the equivalent directory for your tool.
